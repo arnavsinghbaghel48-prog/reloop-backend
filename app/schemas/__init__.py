@@ -73,3 +73,40 @@ class UserResponse(BaseModel):
     name: str
     email: str
     role: str
+
+class ApplicationCreate(BaseModel):
+    proposed_price: float = Field(gt=0)
+    estimated_days: int = Field(gt=0)
+    message: str = Field(min_length=10, max_length=1000)
+
+
+class ApplicationResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    repair_request_id: int
+    provider_id: int
+    proposed_price: float
+    estimated_days: int
+    message: str
+    status: str
+    created_at: datetime
+
+class SelectProviderRequest(BaseModel):
+    application_id: int = Field(gt=0)
+
+class ReviewCreate(BaseModel):
+    repair_request_id: int = Field(gt=0)
+    rating: int = Field(ge=1, le=5)
+    comment: str = Field(min_length=5, max_length=1000)
+
+
+class ReviewResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    repair_request_id: int
+    provider_id: int
+    rating: int
+    comment: str
+    created_at: datetime
